@@ -146,7 +146,7 @@ function resize(){
   const q = document.createElement('div'); q.style.cssText='position:fixed;visibility:hidden;width:env(safe-area-inset-left,0px);height:env(safe-area-inset-right,0px)';
   document.body.appendChild(q); SAL = q.getBoundingClientRect().width; SAR = q.getBoundingClientRect().height; q.remove();
   const ph = PLAYH();
-  HS = clamp(ph/300, .7, 1.15) * .66;     // smaller hero = easier to dodge
+  HS = clamp(ph/300, .7, 1.15) * .5 * (hero === 'alisher' ? .9 : 1);   // small hero = easier to dodge
   IS = clamp(ph/400, .75, 1);
   CR = clamp(ph*.072, 15, 23);
   PK = clamp(ph/500, .6, 1.2);
@@ -982,7 +982,7 @@ function spawnPattern(tier){
   }
   else if (p === 'osc') G.obs.push({x:X, y:mid, r:CR*1.05, osc:{c:mid, a:ph/2-4, f:rand(1.2,2)*tier.osc, p:Math.random()*6}});
   else {
-    const gap = Math.max(48*HS*3.2, ph*tier.wall), gy = rand(top+gap/2, bot-gap/2);
+    const gap = Math.max(60, 48*HS*3.4, ph*tier.wall), gy = rand(top+gap/2, bot-gap/2);
     for (let y=top; y<=bot+1; y+=CR*2.1) if (Math.abs(y-gy) > gap/2) G.obs.push({x:X, y, r:CR*.95});
   }
   const ix = X + (p === 'pair' ? 230 : 170);
@@ -1375,7 +1375,7 @@ function buildMenu(){
   updBest();
 }
 function startGame(){
-  audioInit(); reset(); G.state = 'play'; showOnly(null);
+  audioInit(); resize(); reset(); G.state = 'play'; showOnly(null);
   try { screen.orientation && screen.orientation.lock && screen.orientation.lock('landscape').catch(()=>{}); } catch(e){}
   addText('Держи палец — лети!', W/2, H*.42, '#fff', 22, 2);
 }
